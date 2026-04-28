@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="description" content="Together - A beautiful relationship countdown app.">
+<title>Together - Relationship Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="body">
+<div class="orbs"><div class="o1"></div><div class="o2"></div><div class="o3"></div></div>
+<div id="bgH"></div>
+<div class="app">
+  <header class="hdr" id="hdr">
+    <div class="logo">Together<span id="hl">&#x2665;</span></div>
+    <div class="hr">
+      <button class="ib" title="Share" onclick="openModal('shareModal')">&#x1F4E4;</button>
+      <button class="ib" title="Settings" onclick="switchTab('settings')">&#x2699;&#xFE0F;</button>
+    </div>
+  </header>
+  <div class="main" id="ms">
+    <!-- HOME -->
+    <div class="tp active" id="tp-home">
+      <div class="hero" onclick="openModal('editRelModal')">
+        <div class="ht">
+          <div>
+            <div class="hl2">Together for</div>
+            <div class="hn" id="heroNames">&#x2014; &amp; &#x2014;</div>
+            <div class="hs" id="heroSince">Since &#x2014;</div>
+          </div>
+          <div class="hp" id="heroPh">&#x1F491;</div>
+        </div>
+        <div class="cg">
+          <div class="cb"><div class="cn" id="cY">0</div><div class="cu">Years</div></div>
+          <div class="cb"><div class="cn" id="cM">0</div><div class="cu">Months</div></div>
+          <div class="cb"><div class="cn" id="cD">0</div><div class="cu">Days</div></div>
+        </div>
+        <div class="csr">
+          <div class="cs"><div class="sn" id="cH">0</div><div class="su">Hours</div></div>
+          <div class="cs"><div class="sn" id="cMin">0</div><div class="su">Min</div></div>
+          <div class="cs"><div class="sn" id="cS">0</div><div class="su">Sec</div></div>
+        </div>
+        <div class="htot" id="htot">&#x2014; days of love</div>
+      </div>
+      <div class="srow">
+        <div class="sc"><div class="sn2" id="sTD">0</div><div class="sl">Total Days</div></div>
+        <div class="sc"><div class="sn2" id="sW">0</div><div class="sl">Weeks</div></div>
+        <div class="sc"><div class="sn2" id="sMs">0</div><div class="sl">Milestones</div></div>
+        <div class="sc"><div class="sn2" id="sMo">0</div><div class="sl">Moments</div></div>
+      </div>
+      <div class="sec">
+        <div class="sech"><div class="sect">Next <span>Anniversary</span></div></div>
+        <div class="ac">
+          <div class="ai">&#x1F38A;</div>
+          <div>
+            <div class="at" id="aT">&#x2014;</div>
+            <div class="as" id="aD">&#x2014;</div>
+            <div class="ab" id="aB">&#x2014;</div>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="qc">
+          <button class="qb" onclick="nextQuote()">&#x1F500;</button>
+          <div class="qt" id="qT">&#x2014;</div>
+          <div class="qa" id="qA">&#x2014;</div>
+        </div>
+      </div>
+      <button class="celb" onclick="celebrate()">&#x1F38A; Celebrate Today!</button>
+      <div style="height:12px"></div>
+    </div>
+    <!-- MILESTONES -->
+    <div class="tp" id="tp-milestones">
+      <div class="sec">
+        <div class="sech">
+          <div class="sect">Your <span>Milestones</span></div>
+          <button class="sl2" onclick="openModal('addMilestoneModal')">+ Add</button>
+        </div>
+        <div class="msl" id="msList"></div>
+        <div id="msEmpty" class="empty" style="display:none">
+          <div style="font-size:48px;margin-bottom:12px">&#x1F4CD;</div>
+          <div class="et">No milestones yet</div>
+          <p>Add your first important date!</p>
+        </div>
+        <button class="btn bp" style="margin-top:16px" onclick="openModal('addMilestoneModal')">+ Add Milestone</button>
+      </div>
+    </div>
+    <!-- MOMENTS -->
+    <div class="tp" id="tp-moments">
+      <div class="sec">
+        <div class="sech">
+          <div class="sect">Our <span>Moments</span></div>
+          <button class="sl2" onclick="openModal('addMomentModal')">+ Add</button>
+        </div>
+        <div class="mg" id="momG"></div>
+      </div>
+    </div>
+    <!-- ADVENTURES -->
+    <div class="tp" id="tp-adventures">
+      <div class="sec">
+        <div class="sech">
+          <div class="sect">Date <span>Adventures</span></div>
+          <button class="sl2" onclick="openModal('addAdvModal')">+ Custom</button>
+        </div>
+        <div style="font-size:12px;color:var(--m);margin-bottom:14px">Tap check when done, bookmark to save</div>
+        <div class="ag" id="advG"></div>
+      </div>
+    </div>
+    <!-- SETTINGS -->
+    <div class="tp" id="tp-settings">
+      <div class="sec">
+        <div class="pb" onclick="openModal('editRelModal')">
+          <div class="ppw">
+            <div class="pp" id="prPh">&#x1F491;</div>
+            <div class="peb">&#x270E;</div>
+          </div>
+          <div class="pi">
+            <h2 id="prN">&#x2014; &amp; &#x2014;</h2>
+            <p id="prS">Since &#x2014;</p>
+            <span class="db" id="prD">&#x2014; days &#x1F495;</span>
+          </div>
+        </div>
+        <div class="sg">
+          <div class="sgt">Relationship</div>
+          <div class="sr" onclick="openModal('editRelModal')"><span>&#x1F495;</span><span class="sl3">Edit Names &amp; Start Date</span><span>&#x203A;</span></div>
+          <div class="sr" onclick="document.getElementById('cpi').click()"><span>&#x1F4F8;</span><span class="sl3">Upload Couple Photo</span><span>&#x203A;</span></div>
+          <input type="file" id="cpi" accept="image/*" style="display:none" onchange="handleCouplePhoto(this)">
+          <div class="sr" onclick="openModal('shareModal')"><span>&#x1F4E4;</span><span class="sl3">Share Relationship Card</span><span>&#x203A;</span></div>
+        </div>
+        <div class="sg">
+          <div class="sgt">Preferences</div>
+          <div class="sr"><span>&#x1F514;</span><span class="sl3">Anniversary Reminders</span><button class="tog" id="nT" data-on="true" onclick="toggleSetting('notifications')"></button></div>
+          <div class="sr"><span>&#x2728;</span><span class="sl3">Floating Hearts</span><button class="tog" id="hT" data-on="true" onclick="toggleSetting('hearts')"></button></div>
+          <div class="sr" onclick="clearData()"><span>&#x1F5D1;&#xFE0F;</span><span class="sl3">Reset All Data</span><span style="color:#c04040">&#x203A;</span></div>
+        </div>
+        <div class="sg">
+          <div class="sgt">Widget</div>
+          <div class="wd">
+            <div style="font-size:36px">&#x1F495;</div>
+            <div>
+              <div class="wdn" id="wD">0</div>
+              <div class="wdl">days together</div>
+              <div class="wdN" id="wN">&#x2014; &amp; &#x2014;</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;padding:20px 0;color:var(--m);font-size:11px">Together&#x2665; &middot; Made with love &middot; Data stored locally</div>
+      </div>
+    </div>
+  </div>
+  <nav class="bnav">
+    <button class="nb active" id="nav-home" onclick="switchTab('home')"><span class="ni">&#x1F3E0;</span><span>Home</span><span class="nd"></span></button>
+    <button class="nb" id="nav-milestones" onclick="switchTab('milestones')"><span class="ni">&#x1F4CD;</span><span>Milestones</span><span class="nd"></span></button>
+    <button class="nb" id="nav-moments" onclick="switchTab('moments')"><span class="ni">&#x2728;</span><span>Moments</span><span class="nd"></span></button>
+    <button class="nb" id="nav-adventures" onclick="switchTab('adventures')"><span class="ni">&#x1F3D4;</span><span>Adventures</span><span class="nd"></span></button>
+    <button class="nb" id="nav-settings" onclick="switchTab('settings')"><span class="ni">&#x1F464;</span><span>Profile</span><span class="nd"></span></button>
+  </nav>
+</div>
+<!-- MODALS -->
+<div class="mo" id="editRelModal" style="display:none" onclick="cmb(event,'editRelModal')"><div class="mod"><div class="mh"></div><div class="mt">Edit Relationship</div><div class="f"><label>Partner 1</label><input id="n1" placeholder="Name" maxlength="20"></div><div class="f"><label>Partner 2</label><input id="n2" placeholder="Name" maxlength="20"></div><div class="f"><label>Start Date</label><input type="date" id="sd"></div><button class="btn bp" onclick="saveRel()">Save Changes</button><button class="btn bs" onclick="closeModal('editRelModal')">Cancel</button></div></div>
+<div class="mo" id="addMilestoneModal" style="display:none" onclick="cmb(event,'addMilestoneModal')"><div class="mod"><div class="mh"></div><div class="mt">Add Milestone</div><div class="f"><label>Name</label><input id="msN" placeholder="e.g. First Trip" maxlength="40"></div><div class="f"><label>Date</label><input type="date" id="msD"></div><div class="f"><label>Icon</label><div class="er" id="msEP"></div></div><div class="f"><label>Colour</label><div class="cr" id="msCP"></div></div><button class="btn bp" onclick="addMs()">Add Milestone</button><button class="btn bs" onclick="closeModal('addMilestoneModal')">Cancel</button></div></div>
+<div class="mo" id="viewMilestoneModal" style="display:none" onclick="cmb(event,'viewMilestoneModal')"><div class="mod"><div class="mh"></div><div class="dh"><div id="dE" style="font-size:64px">&#x1F495;</div><div class="dn" id="dN">&#x2014;</div><div class="dd" id="dD">&#x2014;</div><div class="ddy" id="dDy">0</div><div style="color:var(--m);font-size:13px">days since this moment</div><div style="color:var(--m);font-size:13px;margin-top:8px" id="dX">&#x2014;</div></div><button class="btn" style="color:#c04040;border:1.5px solid rgba(192,64,64,.4);background:transparent;margin-top:8px" onclick="delMs()">Delete Milestone</button><button class="btn bs" onclick="closeModal('viewMilestoneModal')">Close</button></div></div>
+<div class="mo" id="addMomentModal" style="display:none" onclick="cmb(event,'addMomentModal')"><div class="mod"><div class="mh"></div><div class="mt">Add Moment</div><div class="f"><label>Label</label><input id="momL" placeholder="e.g. Stargazing Night" maxlength="30"></div><div class="f"><label>Icon</label><div class="er" id="momEP"></div></div><div class="f"><label>Photo (optional)</label><div id="momPA" onclick="document.getElementById('momPI').click()" style="border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;cursor:pointer;color:var(--m);font-size:13px"><div style="font-size:28px;margin-bottom:8px">&#x1F4F7;</div>Tap to upload</div><input type="file" id="momPI" accept="image/*" style="display:none" onchange="prevMomPh(this)"><img id="momPV" src="" style="display:none;width:100%;border-radius:14px;margin-top:8px;max-height:160px;object-fit:cover"></div><button class="btn bp" onclick="addMom()">Add Moment</button><button class="btn bs" onclick="closeModal('addMomentModal')">Cancel</button></div></div>
+<div class="mo" id="addAdvModal" style="display:none" onclick="cmb(event,'addAdvModal')"><div class="mod"><div class="mh"></div><div class="mt">Custom Adventure</div><div class="f"><label>Name</label><input id="advN" placeholder="e.g. Pottery Class" maxlength="30"></div><div class="f"><label>Icon</label><div class="er" id="advEP"></div></div><div class="f"><label>Tag</label><input id="advT" placeholder="e.g. Creative" maxlength="15"></div><button class="btn bp" onclick="addAdv()">Add Adventure</button><button class="btn bs" onclick="closeModal('addAdvModal')">Cancel</button></div></div>
+<div class="mo" id="shareModal" style="display:none" onclick="cmb(event,'shareModal')"><div class="mod"><div class="mh"></div><div class="mt">Share Your Love</div><div class="shc"><div style="font-size:32px;margin-bottom:8px">&#x1F495;</div><div class="shn" id="shN">&#x2014; &amp; &#x2014;</div><div class="shd" id="shD">0</div><div style="font-size:14px;color:rgba(255,255,255,.7)">days of love</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px" id="shDt">&#x2014;</div></div><button class="btn bp" onclick="doShare()">Share</button><button class="btn bs" onclick="copyTxt()">Copy Text</button><button class="btn bs" onclick="closeModal('shareModal')">Close</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
